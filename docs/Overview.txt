@@ -1,0 +1,52 @@
+Overview
+
+Welcome to the Smart MCQ Solver Challenge!
+
+In this competition, participants are required to build machine learning or AI based systems capable of solving complex multiple choice questions. Each question contains a prompt along with five possible answer options labeled A, B, C, D, and E. The objective is to predict the top three most likely correct answers in ranked order.
+
+The challenge focuses on evaluating a model’s ability to understand context, reason across options, and rank answers effectively. Participants are encouraged to experiment with a variety of approaches including transformer architectures, retrieval based pipelines, fine tuned language models, ensemble strategies, and efficient inference techniques.
+
+Submissions will be evaluated using Mean Average Precision at 3 (MAP@3), where models receive higher scores when the correct answer appears earlier in their ranked predictions.
+
+This competition is designed to encourage experimentation in natural language understanding, reasoning, and intelligent answer ranking while promoting efficient and reliable AI solutions.
+
+Goal: The goal of this competition is to build intelligent models that can accurately predict the top three most probable answers for challenging multiple choice questions. Participants are encouraged to develop efficient AI and machine learning solutions capable of strong reasoning and answer ranking.
+
+Description
+
+Multiple choice question answering remains an important benchmark for evaluating reasoning, language understanding, and answer ranking capabilities of modern AI systems. In many real world scenarios, intelligent models must not only identify the correct answer but also rank alternative answers effectively based on confidence and contextual understanding.
+
+In this competition, participants are provided with a collection of challenging MCQ style questions. Each question includes a prompt along with five possible answer choices labeled A, B, C, D, and E. The task is to predict the top three most probable correct answers for every question.
+
+The competition is designed to encourage experimentation with a variety of approaches including transformer based models, retrieval augmented systems, fine tuned language models, prompt engineering, ensemble methods, and efficient inference pipelines.
+
+Submissions are evaluated using Mean Average Precision at 3 (MAP@3), which rewards models that rank the correct answer higher in their predictions. Successful solutions should demonstrate strong reasoning ability, robust generalization, and effective answer ranking performance across diverse question patterns and difficulty levels.
+Evaluation
+Evaluation
+
+Submissions are evaluated using Mean Average Precision at 3 (MAP@3).
+
+For each question, participants must predict up to three answer labels in ranked order from the available options: A, B, C, D, and E. Models receive higher scores when the correct answer appears earlier in the prediction list.
+
+Example:
+
+If the correct answer is:
+
+A
+
+Then the following predictions would receive:
+
+A B C   → highest score
+B A C   → Relatively lower score
+C D A   → lowest score
+
+Submission Format
+
+For every question ID in the test set, submissions must contain exactly three predicted labels separated by spaces.
+
+Example:
+
+ID,Prediction
+1,A B C
+2,C A D
+3,B D A

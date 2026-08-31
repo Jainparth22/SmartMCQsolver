@@ -1,0 +1,24 @@
+Dataset Description
+
+The dataset for this competition consists of multiple choice questions designed to evaluate reasoning, comprehension, and answer ranking capabilities of AI systems. Each question contains a prompt along with five answer choices labeled A, B, C, D, and E.
+
+Participants are provided with a training dataset containing questions and their corresponding correct answers. The test dataset contains similar questions without the answer column, and participants must predict the top three most probable answers for each question.
+
+The dataset includes a variety of question styles and difficulty levels to encourage models that generalize effectively across different problem types.
+Files
+
+    train.csv Contains the training questions along with the correct answer labels.
+
+    test.csv Contains the test questions without answers. Participants must generate predictions for this file.
+
+    sample_submission.csv Demonstrates the correct submission format for the competition.
+
+Columns
+
+    id Unique identifier for each question.
+
+    prompt The question or problem statement.
+
+    A, B, C, D, E The five possible answer choices.
+
+    answer The correct answer label in the training dataset. This column is not present in the test dataset.
