@@ -1,0 +1,55 @@
+{
+  "rows": 2000,
+  "question_groups": 208,
+  "chance_map3": 0.3667,
+  "models": {
+    "Longest option": {
+      "random": {
+        "map3_mean": 0.5288,
+        "map3_std": 0.0086,
+        "accuracy_mean": 0.3525
+      },
+      "grouped": {
+        "map3_mean": 0.5288,
+        "map3_std": 0.0359,
+        "accuracy_mean": 0.3525
+      }
+    },
+    "TF-IDF similarity": {
+      "random": {
+        "map3_mean": 0.2533,
+        "map3_std": 0.0133,
+        "accuracy_mean": 0.129
+      },
+      "grouped": {
+        "map3_mean": 0.3047,
+        "map3_std": 0.012,
+        "accuracy_mean": 0.161
+      }
+    },
+    "Surface clues + gradient boosting": {
+      "random": {
+        "map3_mean": 0.8482,
+        "map3_std": 0.0089,
+        "accuracy_mean": 0.7515
+      },
+      "grouped": {
+        "map3_mean": 0.5255,
+        "map3_std": 0.0213,
+        "accuracy_mean": 0.354
+      }
+    },
+    "Option memoriser (leak detector)": {
+      "random": {
+        "map3_mean": 0.9845,
+        "map3_std": 0.0065,
+        "accuracy_mean": 0.9785
+      },
+      "grouped": {
+        "map3_mean": 0.4297,
+        "map3_std": 0.0326,
+        "accuracy_mean": 0.2535
+      }
+    }
+  }
+}
