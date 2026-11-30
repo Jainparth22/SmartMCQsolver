@@ -6,6 +6,9 @@ Your "read the logits" idea with a model that fits a 4 GB graphics card.
 Qwen2.5-1.5B-Instruct sees the question and five options; the scores are its
 next-token logits for the letters A to E. No training. Few-shot examples come
 only from the training part of each grouped fold.
+
+On a 4 GB card a question takes seconds, so each fold is scored on a fixed random
+sample of 100 held-out questions (500 in total), not on all 2,000.
 """
 import json
 
@@ -18,6 +21,7 @@ from .evaluate import RESULTS
 from .metrics import accuracy, map_at_3
 
 NAME = "Qwen/Qwen2.5-1.5B-Instruct"
+PER_FOLD, SEED = 100, 42
 
 
 def block(row, answer=""):
@@ -50,7 +54,7 @@ class Scorer:
                     + shots + block(rows[i]))
             ids = self.tokenizer(text, return_tensors="pt", truncation=True, max_length=3072).input_ids.to("cuda")
             with torch.no_grad():
-                logits = self.model(ids, logits_to_keep=1).logits[0, -1]
+                logits = self.model(ids, logits_to_keep=1, use_cache=False).logits[0, -1]
             out[n] = logits[self.letters].float().cpu().numpy()
         return out
 
@@ -60,6 +64,7 @@ def main():
     scorer = Scorer()
     results = {"Qwen2.5-1.5B logits, zero-shot": [], "Qwen2.5-1.5B logits, 5-shot": []}
     for number, (train, val) in enumerate(folds(rows, "grouped"), 1):
+        val = np.sort(np.random.default_rng(SEED).choice(val, min(PER_FOLD, len(val)), replace=False))
         truth = answers([rows[i] for i in val])
         for name, shots in zip(results, ("", shots_for(rows, train))):
             scores = scorer(rows, val, shots)
@@ -67,7 +72,8 @@ def main():
         print(f"fold {number} done: " + ", ".join(f"{n} {v[-1][0]:.3f}" for n, v in results.items()), flush=True)
     report = {name: {"map3_mean": round(float(np.mean([m for m, _ in v])), 4),
                      "map3_std": round(float(np.std([m for m, _ in v])), 4),
-                     "accuracy_mean": round(float(np.mean([a for _, a in v])), 4)} for name, v in results.items()}
+                     "accuracy_mean": round(float(np.mean([a for _, a in v])), 4),
+                     "questions_per_fold": PER_FOLD} for name, v in results.items()}
     (RESULTS / "llm.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     for name, r in report.items():
         print(f"RESULT {name:34} MAP@3 {r['map3_mean']:.3f} ± {r['map3_std']:.3f}", flush=True)

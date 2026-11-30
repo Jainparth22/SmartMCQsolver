@@ -8,8 +8,10 @@ Three ways to use the same RoBERTa-base on the same folds:
   LoRA     the scoring layer and small low-rank updates (r=16) learn
   full     every weight learns
 Your original used DeBERTa; this repeats the comparison, not those numbers.
+Each finished fold is saved, so an interrupted run carries on where it stopped.
 """
 import json
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -23,6 +25,7 @@ from .features import ROBERTA_NAME
 from .metrics import accuracy, map_at_3
 
 LENGTH, BATCH, EPOCHS, SEED = 96, 4, 2, 42
+PROGRESS = Path.home() / ".cache" / "smartmcq" / "finetune_folds.json"
 
 
 def encode(rows):
@@ -87,23 +90,33 @@ def main():
     rows = load("train")
     ids, mask = encode(rows)
     target = torch.from_numpy(answers(rows))
-    report = {}
+    output = RESULTS / "finetune.json"
+    report = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
+    done = json.loads(PROGRESS.read_text(encoding="utf-8")) if PROGRESS.exists() else {}
     for mode in ("frozen", "LoRA", "full"):
-        scores, hits, seen = [], [], []
-        for train, val in folds(rows, "grouped"):
+        if mode in report:
+            continue
+        finished = done.setdefault(mode, [])
+        for number, (train, val) in enumerate(folds(rows, "grouped"), 1):
+            if number <= len(finished):
+                continue
             on_val, on_train, trainable = train_and_score(mode, ids, mask, target, train, val)
             truth = answers([rows[i] for i in val])
-            scores.append(map_at_3(on_val, truth))
-            hits.append(accuracy(on_val, truth))
-            seen.append(map_at_3(on_train, answers([rows[i] for i in train[:400]])))
-            print(f"{mode}: fold {len(scores)} MAP@3 {scores[-1]:.3f} (on training rows {seen[-1]:.3f})", flush=True)
-        report[mode] = {"map3_mean": round(float(np.mean(scores)), 4), "map3_std": round(float(np.std(scores)), 4),
-                        "accuracy_mean": round(float(np.mean(hits)), 4),
-                        "map3_on_training_rows": round(float(np.mean(seen)), 4),
-                        "trainable_parameters": int(trainable), "epochs": EPOCHS}
-        (RESULTS / "finetune.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            finished.append({"map3": map_at_3(on_val, truth), "accuracy": accuracy(on_val, truth),
+                             "map3_on_training_rows": map_at_3(on_train, answers([rows[i] for i in train[:400]])),
+                             "trainable_parameters": int(trainable)})
+            PROGRESS.parent.mkdir(parents=True, exist_ok=True)
+            PROGRESS.write_text(json.dumps(done), encoding="utf-8")
+            print(f"{mode}: fold {number} MAP@3 {finished[-1]['map3']:.3f} "
+                  f"(on training rows {finished[-1]['map3_on_training_rows']:.3f})", flush=True)
+        column = lambda key: [fold[key] for fold in finished]
+        report[mode] = {"map3_mean": round(float(np.mean(column("map3"))), 4),
+                        "map3_std": round(float(np.std(column("map3"))), 4),
+                        "accuracy_mean": round(float(np.mean(column("accuracy"))), 4),
+                        "map3_on_training_rows": round(float(np.mean(column("map3_on_training_rows"))), 4),
+                        "trainable_parameters": finished[-1]["trainable_parameters"], "epochs": EPOCHS}
+        output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(f"RESULT {mode:8} MAP@3 {report[mode]['map3_mean']:.3f} ± {report[mode]['map3_std']:.3f}", flush=True)
-
 
 if __name__ == "__main__":
     main()

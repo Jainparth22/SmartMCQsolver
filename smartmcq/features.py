@@ -45,7 +45,7 @@ def _sbert_cached(key):
     return SentenceTransformer(SBERT_NAME, device=_device())
 
 
-def sbert_similarity(rows):
+def sbert_similarity(rows, cache=True):
     """(n, 5) cosine similarity between question and option."""
     def build():
         model = _sbert_cached(0)
@@ -54,7 +54,7 @@ def sbert_similarity(rows):
         q = model.encode(questions, batch_size=128, normalize_embeddings=True)
         o = model.encode(options, batch_size=128, normalize_embeddings=True).reshape(len(rows), 5, -1)
         return {"sim": np.einsum("nd,nkd->nk", q, o).astype(np.float32)}
-    return _cached(f"sbert_{len(rows)}", rows, build)["sim"]
+    return (_cached(f"sbert_{len(rows)}", rows, build) if cache else build())["sim"]
 
 
 def roberta_outputs(rows):
@@ -97,11 +97,12 @@ def _rank(values):
     return (-values).argsort(axis=1, kind="stable").argsort(axis=1, kind="stable") + 1
 
 
-def eighteen_features(rows, fit_index):
+def eighteen_features(rows, fit_index, similarity=None):
     """
     Your EmbeddingNN inputs, (n, 5, 18): TF-IDF and Sentence-BERT similarity,
     option length and word count, their ranks and z-scores, and row statistics.
-    TF-IDF vocabulary comes from `fit_index` rows only.
+    TF-IDF vocabulary comes from `fit_index` rows only. Pass `similarity` to reuse
+    Sentence-BERT scores that are already computed.
     """
     corpus = [normalise(rows[i][k]) for i in fit_index for k in ("prompt",) + OPTIONS]
     vectorizer = TfidfVectorizer(ngram_range=(1, 2), max_features=50000, sublinear_tf=True).fit(corpus)
@@ -110,7 +111,7 @@ def eighteen_features(rows, fit_index):
     repeated = questions[np.repeat(np.arange(len(rows)), 5)]
     tfidf = np.asarray(options.multiply(repeated).sum(axis=1)).reshape(len(rows), 5)
 
-    sbert = sbert_similarity(rows)
+    sbert = sbert_similarity(rows) if similarity is None else similarity
     length = np.array([[len(r[c]) for c in OPTIONS] for r in rows], dtype=np.float32)
     words = np.array([[len(r[c].split()) for c in OPTIONS] for r in rows], dtype=np.float32)
     z = lambda a: (a - a.mean(1, keepdims=True)) / (a.std(1, keepdims=True) + 1e-8)

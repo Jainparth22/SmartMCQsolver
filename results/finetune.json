@@ -1,0 +1,10 @@
+{
+  "frozen": {
+    "map3_mean": 0.5431,
+    "map3_std": 0.0525,
+    "accuracy_mean": 0.382,
+    "map3_on_training_rows": 0.6071,
+    "trainable_parameters": 591361,
+    "epochs": 2
+  }
+}
