@@ -6,5 +6,13 @@
     "map3_on_training_rows": 0.6071,
     "trainable_parameters": 591361,
     "epochs": 2
+  },
+  "LoRA": {
+    "map3_mean": 0.5552,
+    "map3_std": 0.028,
+    "accuracy_mean": 0.4075,
+    "map3_on_training_rows": 0.9018,
+    "trainable_parameters": 1181185,
+    "epochs": 2
   }
 }
