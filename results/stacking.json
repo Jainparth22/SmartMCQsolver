@@ -1,0 +1,17 @@
+{
+  "average of the three": {
+    "map3_mean": 0.5658,
+    "map3_std": 0.0288,
+    "accuracy_mean": 0.386
+  },
+  "stack, in-sample": {
+    "map3_mean": 0.5525,
+    "map3_std": 0.0478,
+    "accuracy_mean": 0.3995
+  },
+  "stack, out-of-fold": {
+    "map3_mean": 0.5437,
+    "map3_std": 0.0312,
+    "accuracy_mean": 0.3715
+  }
+}
