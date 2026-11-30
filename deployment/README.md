@@ -1,36 +1,22 @@
-﻿# Deployment — Streamlit Web App
+# Demo
 
-A live demo of the Smart MCQ Solver using TF-IDF and Sentence-BERT models.
+A one-page Streamlit app. Type a question and five options; it ranks them with the
+from-scratch EmbeddingNN, the model that did best on unfamiliar questions, and shows
+the experiment results.
 
-## Files
+## Run locally
 
-| File | Purpose |
-|---|---|
-| `app.py` | Main Streamlit application |
-| `requirements.txt` | Python dependencies |
-| `DEPLOY_GUIDE.md` | Step-by-step HuggingFace Spaces deployment |
-| `README.md` | HuggingFace Spaces configuration metadata |
-
-## Features
-
-- Enter any MCQ question + 5 options
-- Real-time scoring by TF-IDF (from scratch) and Sentence-BERT (pretrained)
-- Interactive Plotly bar chart comparing per-option similarity scores
-- 3 built-in science MCQ examples (organelle, photosynthesis, DNA bases)
-- Explanation of the full XGBoost + LightGBM ensemble approach
-
-## Run Locally
+From the repository root:
 
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
+pip install -r deployment/requirements.txt
+streamlit run deployment/app.py
 ```
 
-## Deploy to HuggingFace Spaces
+The first question trains the model, which takes under a minute on a CPU. The first
+run also downloads the MiniLM sentence encoder (about 90 MB).
 
-See `DEPLOY_GUIDE.md` for full instructions.
+## Host it
 
-Quick version:
-1. Create a Space (SDK: Streamlit)
-2. Upload app.py, requirements.txt, README.md
-3. The Space auto-deploys on push
+On Streamlit Community Cloud: create an app from this repository, branch `main`,
+main file `deployment/app.py`. It reads `deployment/requirements.txt`.

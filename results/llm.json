@@ -1,0 +1,14 @@
+{
+  "Qwen2.5-1.5B logits, zero-shot": {
+    "map3_mean": 0.798,
+    "map3_std": 0.0289,
+    "accuracy_mean": 0.678,
+    "questions_per_fold": 100
+  },
+  "Qwen2.5-1.5B logits, 5-shot": {
+    "map3_mean": 0.834,
+    "map3_std": 0.0279,
+    "accuracy_mean": 0.736,
+    "questions_per_fold": 100
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "device": "cuda",
+  "models": {
+    "EmbeddingNN (18 features, from scratch)": {
+      "grouped": {
+        "map3_mean": 0.5679,
+        "map3_std": 0.048,
+        "accuracy_mean": 0.399,
+        "minutes": 0.3
+      },
+      "random": {
+        "map3_mean": 0.8564,
+        "map3_std": 0.008,
+        "accuracy_mean": 0.7655,
+        "minutes": 0.2
+      }
+    },
+    "BiLSTM, own word vectors (from scratch)": {
+      "grouped": {
+        "map3_mean": 0.4676,
+        "map3_std": 0.0329,
+        "accuracy_mean": 0.3065,
+        "minutes": 2.9
+      },
+      "random": {
+        "map3_mean": 0.9874,
+        "map3_std": 0.0108,
+        "accuracy_mean": 0.98,
+        "minutes": 2.9
+      }
+    },
+    "RoBERTa vectors + option scorer": {
+      "grouped": {
+        "map3_mean": 0.5231,
+        "map3_std": 0.0609,
+        "accuracy_mean": 0.3615,
+        "minutes": 0.3
+      },
+      "random": {
+        "map3_mean": 0.6343,
+        "map3_std": 0.0158,
+        "accuracy_mean": 0.485,
+        "minutes": 0.2
+      }
+    },
+    "RoBERTa vectors + cross-option attention": {
+      "grouped": {
+        "map3_mean": 0.5112,
+        "map3_std": 0.0544,
+        "accuracy_mean": 0.338,
+        "minutes": 0.3
+      },
+      "random": {
+        "map3_mean": 0.6145,
+        "map3_std": 0.0182,
+        "accuracy_mean": 0.463,
+        "minutes": 0.3
+      }
+    },
+    "BiLSTM on RoBERTa tokens + attention pooling": {
+      "grouped": {
+        "map3_mean": 0.5343,
+        "map3_std": 0.0366,
+        "accuracy_mean": 0.369,
+        "minutes": 6.7
+      },
+      "random": {
+        "map3_mean": 0.9723,
+        "map3_std": 0.0075,
+        "accuracy_mean": 0.9535,
+        "minutes": 6.6
+      }
+    }
+  }
+}
