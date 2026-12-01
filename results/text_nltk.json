@@ -1,0 +1,199 @@
+{
+  "rows": 2000,
+  "question_groups": 208,
+  "chance_map3": 0.3667,
+  "models": {
+    "learned: word pairs, Porter stemming": {
+      "random": {
+        "map3_mean": 0.9814,
+        "map3_std": 0.0065,
+        "accuracy_mean": 0.9725
+      },
+      "grouped": {
+        "map3_mean": 0.4287,
+        "map3_std": 0.0414,
+        "accuracy_mean": 0.2545
+      }
+    },
+    "learned: word pairs, Snowball stemming": {
+      "random": {
+        "map3_mean": 0.9814,
+        "map3_std": 0.0065,
+        "accuracy_mean": 0.9725
+      },
+      "grouped": {
+        "map3_mean": 0.4209,
+        "map3_std": 0.0368,
+        "accuracy_mean": 0.247
+      }
+    },
+    "learned: word pairs, WordNet lemmatization": {
+      "random": {
+        "map3_mean": 0.9803,
+        "map3_std": 0.009,
+        "accuracy_mean": 0.9705
+      },
+      "grouped": {
+        "map3_mean": 0.4312,
+        "map3_std": 0.0321,
+        "accuracy_mean": 0.272
+      }
+    },
+    "learned: word pairs, no reduction": {
+      "random": {
+        "map3_mean": 0.9814,
+        "map3_std": 0.0055,
+        "accuracy_mean": 0.9725
+      },
+      "grouped": {
+        "map3_mean": 0.4572,
+        "map3_std": 0.0437,
+        "accuracy_mean": 0.296
+      }
+    },
+    "learned: words, Porter stemming": {
+      "random": {
+        "map3_mean": 0.9057,
+        "map3_std": 0.0177,
+        "accuracy_mean": 0.846
+      },
+      "grouped": {
+        "map3_mean": 0.3799,
+        "map3_std": 0.0237,
+        "accuracy_mean": 0.2155
+      }
+    },
+    "learned: words, Snowball stemming": {
+      "random": {
+        "map3_mean": 0.9077,
+        "map3_std": 0.0159,
+        "accuracy_mean": 0.8535
+      },
+      "grouped": {
+        "map3_mean": 0.3785,
+        "map3_std": 0.0145,
+        "accuracy_mean": 0.209
+      }
+    },
+    "learned: words, WordNet lemmatization": {
+      "random": {
+        "map3_mean": 0.9174,
+        "map3_std": 0.0076,
+        "accuracy_mean": 0.861
+      },
+      "grouped": {
+        "map3_mean": 0.3899,
+        "map3_std": 0.024,
+        "accuracy_mean": 0.231
+      }
+    },
+    "learned: words, no reduction": {
+      "random": {
+        "map3_mean": 0.918,
+        "map3_std": 0.0128,
+        "accuracy_mean": 0.8645
+      },
+      "grouped": {
+        "map3_mean": 0.4126,
+        "map3_std": 0.0274,
+        "accuracy_mean": 0.225
+      }
+    },
+    "match: word pairs, Porter stemming": {
+      "random": {
+        "map3_mean": 0.2696,
+        "map3_std": 0.0119,
+        "accuracy_mean": 0.1415
+      },
+      "grouped": {
+        "map3_mean": 0.2964,
+        "map3_std": 0.0247,
+        "accuracy_mean": 0.1695
+      }
+    },
+    "match: word pairs, Snowball stemming": {
+      "random": {
+        "map3_mean": 0.2682,
+        "map3_std": 0.0113,
+        "accuracy_mean": 0.1415
+      },
+      "grouped": {
+        "map3_mean": 0.2932,
+        "map3_std": 0.0249,
+        "accuracy_mean": 0.1605
+      }
+    },
+    "match: word pairs, WordNet lemmatization": {
+      "random": {
+        "map3_mean": 0.2542,
+        "map3_std": 0.0117,
+        "accuracy_mean": 0.133
+      },
+      "grouped": {
+        "map3_mean": 0.2959,
+        "map3_std": 0.0284,
+        "accuracy_mean": 0.162
+      }
+    },
+    "match: word pairs, no reduction": {
+      "random": {
+        "map3_mean": 0.2533,
+        "map3_std": 0.0133,
+        "accuracy_mean": 0.129
+      },
+      "grouped": {
+        "map3_mean": 0.3047,
+        "map3_std": 0.012,
+        "accuracy_mean": 0.161
+      }
+    },
+    "match: words, Porter stemming": {
+      "random": {
+        "map3_mean": 0.2427,
+        "map3_std": 0.0164,
+        "accuracy_mean": 0.127
+      },
+      "grouped": {
+        "map3_mean": 0.2497,
+        "map3_std": 0.0276,
+        "accuracy_mean": 0.123
+      }
+    },
+    "match: words, Snowball stemming": {
+      "random": {
+        "map3_mean": 0.2387,
+        "map3_std": 0.0147,
+        "accuracy_mean": 0.1205
+      },
+      "grouped": {
+        "map3_mean": 0.248,
+        "map3_std": 0.0278,
+        "accuracy_mean": 0.1235
+      }
+    },
+    "match: words, WordNet lemmatization": {
+      "random": {
+        "map3_mean": 0.238,
+        "map3_std": 0.0126,
+        "accuracy_mean": 0.1225
+      },
+      "grouped": {
+        "map3_mean": 0.2582,
+        "map3_std": 0.0352,
+        "accuracy_mean": 0.1455
+      }
+    },
+    "match: words, no reduction": {
+      "random": {
+        "map3_mean": 0.2353,
+        "map3_std": 0.0066,
+        "accuracy_mean": 0.1105
+      },
+      "grouped": {
+        "map3_mean": 0.2586,
+        "map3_std": 0.0271,
+        "accuracy_mean": 0.133
+      }
+    }
+  }
+}
