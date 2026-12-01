@@ -1,6 +1,6 @@
 {
-  "combinations_tried": 127,
-  "best": "longest option + classic features + sentence embeddings",
+  "combinations_tried": 511,
+  "best": "Qwen letters + improved network + Qwen input",
   "best_without_qwen": "longest option + classic features + sentence embeddings",
   "selection_folds": {
     "longest option": {
@@ -30,6 +30,18 @@
     "improved network": {
       "map3_mean": 0.5677,
       "map3_std": 0.0377
+    },
+    "Qwen letters": {
+      "map3_mean": 0.8162,
+      "map3_std": 0.0282
+    },
+    "improved network + Qwen input": {
+      "map3_mean": 0.803,
+      "map3_std": 0.027
+    },
+    "Qwen letters + improved network + Qwen input": {
+      "map3_mean": 0.8202,
+      "map3_std": 0.032
     },
     "longest option + classic features + sentence embeddings": {
       "map3_mean": 0.6182,
@@ -65,21 +77,33 @@
       "map3_mean": 0.5688,
       "map3_std": 0.0744
     },
+    "Qwen letters": {
+      "map3_mean": 0.8162,
+      "map3_std": 0.0259
+    },
+    "improved network + Qwen input": {
+      "map3_mean": 0.8014,
+      "map3_std": 0.0381
+    },
+    "Qwen letters + improved network + Qwen input": {
+      "map3_mean": 0.8218,
+      "map3_std": 0.0322
+    },
     "longest option + classic features + sentence embeddings": {
       "map3_mean": 0.6055,
       "map3_std": 0.057
     }
   },
   "top_ten_on_selection_folds": {
-    "longest option + classic features + sentence embeddings": 0.6182,
-    "longest option + word pairs + classic features + sentence embeddings + original network": 0.6072,
-    "longest option + classic features + sentence embeddings + cross-encoder + original network": 0.6045,
-    "longest option + classic features + cross-encoder": 0.6043,
-    "longest option + word pairs + classic features + sentence embeddings": 0.603,
-    "longest option + classic features + sentence embeddings + original network": 0.6024,
-    "longest option + cross-encoder + original network + improved network": 0.6006,
-    "longest option + classic features + sentence embeddings + cross-encoder + improved network": 0.6003,
-    "longest option + word pairs + classic features + cross-encoder + improved network": 0.6002,
-    "longest option + sentence embeddings + cross-encoder + original network + improved network": 0.5992
+    "Qwen letters + improved network + Qwen input": 0.8202,
+    "Qwen letters": 0.8162,
+    "longest option + Qwen letters + improved network + Qwen input": 0.8152,
+    "classic features + Qwen letters + improved network + Qwen input": 0.8128,
+    "word pairs + sentence embeddings + Qwen letters + improved network + Qwen input": 0.8101,
+    "longest option + word pairs + cross-encoder + Qwen letters + improved network + Qwen input": 0.8083,
+    "sentence embeddings + Qwen letters + improved network + Qwen input": 0.8082,
+    "original network + Qwen letters + improved network + Qwen input": 0.8071,
+    "classic features + sentence embeddings + Qwen letters + improved network + Qwen input": 0.8068,
+    "longest option + word pairs + Qwen letters + improved network + Qwen input": 0.8066
   }
 }
