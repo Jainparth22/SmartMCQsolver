@@ -14,5 +14,13 @@
     "map3_on_training_rows": 0.9018,
     "trainable_parameters": 1181185,
     "epochs": 2
+  },
+  "full": {
+    "map3_mean": 0.5602,
+    "map3_std": 0.0522,
+    "accuracy_mean": 0.414,
+    "map3_on_training_rows": 0.9953,
+    "trainable_parameters": 124646401,
+    "epochs": 2
   }
 }

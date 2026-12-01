@@ -7,3 +7,4 @@ sentence-transformers>=3.0
 peft>=0.12
 accelerate>=1.0
 pytest>=8
+nltk>=3.8

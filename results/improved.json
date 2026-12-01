@@ -1,0 +1,57 @@
+{
+  "linear model on rich inputs": {
+    "map3_mean": 0.5789,
+    "map3_std": 0.0486,
+    "accuracy_mean": 0.405
+  },
+  "network, no linear path, no context, 1 seed": {
+    "map3_mean": 0.5578,
+    "map3_std": 0.0344,
+    "accuracy_mean": 0.413
+  },
+  "network, linear path, no context, 1 seed": {
+    "map3_mean": 0.5779,
+    "map3_std": 0.0323,
+    "accuracy_mean": 0.428
+  },
+  "network, linear path and context, 1 seed": {
+    "map3_mean": 0.5413,
+    "map3_std": 0.0418,
+    "accuracy_mean": 0.389
+  },
+  "improved network (all changes, 5 seeds)": {
+    "map3_mean": 0.5533,
+    "map3_std": 0.0387,
+    "accuracy_mean": 0.402
+  },
+  "linear path, no context, 5 seeds": {
+    "map3_mean": 0.5677,
+    "map3_std": 0.0377,
+    "accuracy_mean": 0.4125
+  },
+  "improved network without match inputs": {
+    "map3_mean": 0.5453,
+    "map3_std": 0.0342,
+    "accuracy_mean": 0.392
+  },
+  "improved network without shape inputs": {
+    "map3_mean": 0.5449,
+    "map3_std": 0.0407,
+    "accuracy_mean": 0.397
+  },
+  "improved network without style inputs": {
+    "map3_mean": 0.5546,
+    "map3_std": 0.0491,
+    "accuracy_mean": 0.419
+  },
+  "improved network without agreement inputs": {
+    "map3_mean": 0.5521,
+    "map3_std": 0.0497,
+    "accuracy_mean": 0.417
+  },
+  "improved network without pretrained inputs": {
+    "map3_mean": 0.5588,
+    "map3_std": 0.052,
+    "accuracy_mean": 0.4055
+  }
+}

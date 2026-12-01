@@ -47,15 +47,17 @@ MAP@3 over five folds (mean ± standard deviation between folds). Random guessin
 | **RoBERTa-base as a multiple-choice model, 2 epochs** | | |
 | Frozen encoder | 0.543 ± 0.052 | not run |
 | LoRA (r=16) | 0.555 ± 0.028 | not run |
-| Full fine-tuning | not completed (see below) | not run |
+| Full fine-tuning | 0.560 ± 0.052 | not run |
 | **Qwen2.5-1.5B-Instruct, no training, 500 sampled questions** | | |
 | Scores of the letters A to E, no examples | 0.798 ± 0.029 | not run |
-| The same with 5 examples from the training folds | **0.834 ± 0.028** | not run |
+| The same with 5 examples from the training folds | 0.834 ± 0.028 | not run |
+| No examples, averaged over five orders of the options | **0.873 ± 0.024** | not run |
 
 ## What the experiments show
 
 1. **Reading a language model's letter scores works far better than anything trained here.**
-   Qwen puts the right answer first 74% of the time with five examples (68% with none);
+   Qwen puts the right answer first 79% of the time when its scores are averaged over five
+   option orders, against 68% for a single order and 74% with five examples;
    EmbeddingNN manages 40%. Its knowledge most likely comes from its own pretraining. It was
    scored on 100 random questions per fold because a question takes seconds on a 4 GB card,
    so its row is not an exact like-for-like with the others.
@@ -65,25 +67,33 @@ MAP@3 over five folds (mean ± standard deviation between folds). Random guessin
 3. **Cross-option attention did not help** (0.511 with it, 0.523 without).
 4. **Stacking did not beat a plain average**, whether its second-level model learned from seen
    or unseen rows.
-5. **Training more of RoBERTa fitted the training rows better, not unfamiliar questions.**
-   Frozen scored 0.543 and LoRA 0.555, while their scores on training rows were 0.607 and
-   0.902. Full fine-tuning was stopped after four of five folds, so it has no average:
-
-   | Fold | Unfamiliar questions | Training rows |
-   |---|---|---|
-   | 1 | 0.475 | 0.995 |
-   | 2 | 0.618 | 1.000 |
-   | 3 | 0.527 | 1.000 |
-   | 4 | 0.442 | 0.520 |
-
-   Fold 4 barely learned its own training rows and the cause has not been checked. The
-   other three folds memorised them and landed in the same range as frozen and LoRA. The
-   original finding that full fine-tuning does worse is neither confirmed nor refuted here.
+5. **Training more of RoBERTa fitted the training rows, not unfamiliar questions.** Frozen,
+   LoRA and full fine-tuning scored 0.543, 0.555 and 0.560, while their scores on training rows
+   were 0.607, 0.902 and 0.995. The original finding that full fine-tuning does worse did not
+   hold with RoBERTa (the original used DeBERTa). One fold failed to learn on its first attempt
+   and was rerun; both attempts are recorded in the [experiment log](EXPERIMENT_LOG.md).
 6. **Option length is a strong shortcut in this dataset.** "Pick the longest" scores 0.529,
    so a model's score should be read against that, not against random guessing.
 
 Differences of a few hundredths in these tables are within the spread between folds and should
 not be read as one method beating another.
+
+## Further experiments
+
+Details, tables and caveats are in the [experiment log](EXPERIMENT_LOG.md).
+
+- **Text processing.** Matching question words to options scores below random guessing; stop
+  word removal, stemming and lemmatization did not help.
+- **Improving the network.** Richer inputs and a different design did not beat the original
+  0.568.
+- **Combinations.** The best of 127 without a language model reached 0.606 on folds not used to
+  choose it. Adding other models to Qwen gained essentially nothing (0.816 to 0.822).
+- **Other ways of asking Qwen** (500 sampled questions). Averaging over five option orders
+  raised it from 0.798 to 0.873. Scoring each option's text by how likely the model finds it
+  (perplexity) was far worse, 0.535 at best.
+- **Retrieval from Wikipedia** (500 sampled questions). Qwen scored 0.807 with no passage,
+  0.794 with unrelated passages and 0.851 with retrieved ones. The gain is smaller than the
+  variation between folds.
 
 ## How it is measured
 
@@ -110,7 +120,17 @@ python -m smartmcq.run_deep      # the neural models, both splits
 python -m smartmcq.stacking
 python -m smartmcq.llm
 python -m smartmcq.finetune      # many hours on a 4 GB card; saves after each fold
-python -m smartmcq.report        # prints the results table
+python -m smartmcq.report        # prints the main results table
+
+# further experiments
+python -m smartmcq.text_experiments
+python -m smartmcq.text_nltk     # also needs the NLTK WordNet corpus
+python -m smartmcq.improved
+python -m smartmcq.llm_all       # Qwen on all 2000 questions
+python -m smartmcq.combos
+python -m smartmcq.fetch_wiki    # downloads about 14 MB of article text
+python -m smartmcq.rag
+python -m smartmcq.llm_variants  # option orders, perplexity, blend
 ```
 
 Result files are in [`results/`](results). The first run downloads RoBERTa-base,

@@ -1,0 +1,7 @@
+full: epoch 1 loss by quarter 1.566 1.468 1.001 0.804, not finite 0, scale 2048
+full: epoch 2 loss by quarter 0.465 0.419 0.347 0.288, not finite 0, scale 2048
+full: fold 4 MAP@3 0.585 (on training rows 0.987)
+full: epoch 1 loss by quarter 1.610 1.362 0.760 0.514, not finite 0, scale 4096
+full: epoch 2 loss by quarter 0.320 0.254 0.187 0.118, not finite 0, scale 4096
+full: fold 5 MAP@3 0.596 (on training rows 0.995)
+RESULT full     MAP@3 0.560 ± 0.052
