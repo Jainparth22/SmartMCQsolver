@@ -104,3 +104,25 @@ or the answer. 649 articles; the text is not stored in this repository.
 - The questions may have been written from Wikipedia articles (not confirmed). If so,
   retrieval looks better here than it would on other questions.
 - These runs give Qwen no examples. Retrieval together with five examples was not tried.
+
+## 6. Other ways of asking Qwen (500)
+
+Code: [`llm_variants.py`](smartmcq/llm_variants.py). Results: `results/llm_variants.json`.
+No examples are given and nothing is trained, except the classic-feature model in the blend.
+
+| Method | MAP@3 | Right answer first |
+|---|---|---|
+| Letter scores, one option order | 0.798 ± 0.029 | 68% |
+| Letter scores, averaged over five orders | **0.873 ± 0.024** | 79% |
+| The same blended with the classic-feature model | 0.857 ± 0.018 | 77% |
+| Perplexity of the option text, per token | 0.535 ± 0.094 | 42% |
+| Perplexity of the option text, total | 0.421 ± 0.060 | 31% |
+| Classic-feature model alone | 0.588 ± 0.074 | 40% |
+
+- **Asking five times with the options rotated was the largest gain of this round** (+0.075),
+  more than the variation between folds. It uses no labels. It suggests Qwen's answer depends
+  noticeably on which letter an option is given, and averaging removes that.
+- Blending in the small model made Qwen slightly worse.
+- Perplexity judges how plausible the wording is, not whether it answers the question.
+- It costs five model calls per question. Rotation was not combined with retrieval or with the
+  five examples.

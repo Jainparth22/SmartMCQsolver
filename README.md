@@ -50,12 +50,14 @@ MAP@3 over five folds (mean ± standard deviation between folds). Random guessin
 | Full fine-tuning | 0.560 ± 0.052 | not run |
 | **Qwen2.5-1.5B-Instruct, no training, 500 sampled questions** | | |
 | Scores of the letters A to E, no examples | 0.798 ± 0.029 | not run |
-| The same with 5 examples from the training folds | **0.834 ± 0.028** | not run |
+| The same with 5 examples from the training folds | 0.834 ± 0.028 | not run |
+| No examples, averaged over five orders of the options | **0.873 ± 0.024** | not run |
 
 ## What the experiments show
 
 1. **Reading a language model's letter scores works far better than anything trained here.**
-   Qwen puts the right answer first 74% of the time with five examples (68% with none);
+   Qwen puts the right answer first 79% of the time when its scores are averaged over five
+   option orders, against 68% for a single order and 74% with five examples;
    EmbeddingNN manages 40%. Its knowledge most likely comes from its own pretraining. It was
    scored on 100 random questions per fold because a question takes seconds on a 4 GB card,
    so its row is not an exact like-for-like with the others.
@@ -86,6 +88,9 @@ Details, tables and caveats are in the [experiment log](EXPERIMENT_LOG.md).
   0.568.
 - **Combinations.** The best of 127 without a language model reached 0.606 on folds not used to
   choose it. Adding other models to Qwen gained essentially nothing (0.816 to 0.822).
+- **Other ways of asking Qwen** (500 sampled questions). Averaging over five option orders
+  raised it from 0.798 to 0.873. Scoring each option's text by how likely the model finds it
+  (perplexity) was far worse, 0.535 at best.
 - **Retrieval from Wikipedia** (500 sampled questions). Qwen scored 0.807 with no passage,
   0.794 with unrelated passages and 0.851 with retrieved ones. The gain is smaller than the
   variation between folds.
@@ -115,7 +120,7 @@ python -m smartmcq.run_deep      # the neural models, both splits
 python -m smartmcq.stacking
 python -m smartmcq.llm
 python -m smartmcq.finetune      # many hours on a 4 GB card; saves after each fold
-python -m smartmcq.report        # prints the results table above
+python -m smartmcq.report        # prints the main results table
 
 # further experiments
 python -m smartmcq.text_experiments
@@ -125,6 +130,7 @@ python -m smartmcq.llm_all       # Qwen on all 2000 questions
 python -m smartmcq.combos
 python -m smartmcq.fetch_wiki    # downloads about 14 MB of article text
 python -m smartmcq.rag
+python -m smartmcq.llm_variants  # option orders, perplexity, blend
 ```
 
 Result files are in [`results/`](results). The first run downloads RoBERTa-base,

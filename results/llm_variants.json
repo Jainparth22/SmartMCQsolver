@@ -1,0 +1,38 @@
+{
+  "letters, one order": {
+    "map3_mean": 0.798,
+    "map3_std": 0.0289,
+    "accuracy_mean": 0.678,
+    "questions_per_fold": 100
+  },
+  "letters, five orders": {
+    "map3_mean": 0.8733,
+    "map3_std": 0.0242,
+    "accuracy_mean": 0.794,
+    "questions_per_fold": 100
+  },
+  "perplexity, mean per token": {
+    "map3_mean": 0.5353,
+    "map3_std": 0.0943,
+    "accuracy_mean": 0.422,
+    "questions_per_fold": 100
+  },
+  "perplexity, total": {
+    "map3_mean": 0.4213,
+    "map3_std": 0.0602,
+    "accuracy_mean": 0.314,
+    "questions_per_fold": 100
+  },
+  "blend: letters (five orders) + classic features": {
+    "map3_mean": 0.8567,
+    "map3_std": 0.0183,
+    "accuracy_mean": 0.766,
+    "questions_per_fold": 100
+  },
+  "classic features alone (same questions)": {
+    "map3_mean": 0.588,
+    "map3_std": 0.0744,
+    "accuracy_mean": 0.404,
+    "questions_per_fold": 100
+  }
+}
