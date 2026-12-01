@@ -58,17 +58,24 @@ def train_and_score(mode, ids, mask, target, train, val):
     scaler = torch.amp.GradScaler("cuda")
     rng = np.random.default_rng(SEED)
     model.train()
-    for _ in range(EPOCHS):
+    for epoch in range(1, EPOCHS + 1):
         order = rng.permutation(train)
+        losses = []
         for start in range(0, len(order), BATCH):
             index = torch.from_numpy(order[start:start + BATCH])
             with torch.autocast("cuda", dtype=torch.float16):
                 logits = model(input_ids=ids[index].cuda(), attention_mask=mask[index].cuda()).logits
                 loss = nn.functional.cross_entropy(logits, target[index].cuda())
+            losses.append(loss.item())
             optimiser.zero_grad()
             scaler.scale(loss).backward()
             scaler.step(optimiser)
             scaler.update()
+        # A failed run shows up here: loss stuck near ln(5) = 1.61, or not finite.
+        finite = [x for x in losses if np.isfinite(x)]
+        print(f"{mode}: epoch {epoch} loss by quarter "
+              + " ".join(f"{np.mean(q):.3f}" for q in np.array_split(finite, 4))
+              + f", not finite {len(losses) - len(finite)}, scale {scaler.get_scale():.0f}", flush=True)
     model.eval()
 
     def score(index):
